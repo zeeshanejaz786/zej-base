@@ -24,6 +24,7 @@ $parentFiles = @(
     'functions.php',
     'header.php',
     'index.php',
+    'languages/zej-base.pot',
     'LICENSE',
     'page.php',
     'readme.txt',
