@@ -62,5 +62,13 @@ function zej_base_enqueue_assets() {
 		array(),
 		$version
 	);
+
+	wp_enqueue_script(
+		'zej-base-navigation',
+		get_theme_file_uri( '/assets/js/navigation.js' ),
+		array(),
+		$version,
+		true
+	);
 }
 add_action( 'wp_enqueue_scripts', 'zej_base_enqueue_assets' );

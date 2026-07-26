@@ -14,6 +14,9 @@
 </head>
 <body <?php body_class(); ?>>
 <?php wp_body_open(); ?>
+<a class="skip-link screen-reader-text" href="#primary">
+	<?php esc_html_e( 'Skip to content', 'zej-base' ); ?>
+</a>
 <header class="site-header">
 	<div class="site-shell site-header__inner">
 		<div class="site-brand">
@@ -27,11 +30,22 @@
 		</div>
 		<?php if ( has_nav_menu( 'primary' ) ) : ?>
 			<nav class="primary-navigation" aria-label="<?php esc_attr_e( 'Primary menu', 'zej-base' ); ?>">
+				<button
+					class="primary-navigation__toggle"
+					type="button"
+					aria-controls="primary-menu"
+					aria-expanded="false"
+					hidden
+				>
+					<span aria-hidden="true">☰</span>
+					<span><?php esc_html_e( 'Menu', 'zej-base' ); ?></span>
+				</button>
 				<?php
 				wp_nav_menu(
 					array(
 						'container'      => false,
 						'depth'          => 2,
+						'menu_id'        => 'primary-menu',
 						'menu_class'     => 'primary-navigation__list',
 						'theme_location' => 'primary',
 					)
