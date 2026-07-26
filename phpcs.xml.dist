@@ -1,0 +1,28 @@
+<?xml version="1.0"?>
+<ruleset name="ZEJ Base">
+	<description>WordPress coding standards for public theme packages.</description>
+
+	<file>404.php</file>
+	<file>archive.php</file>
+	<file>comments.php</file>
+	<file>footer.php</file>
+	<file>functions.php</file>
+	<file>header.php</file>
+	<file>index.php</file>
+	<file>page.php</file>
+	<file>search.php</file>
+	<file>searchform.php</file>
+	<file>single.php</file>
+	<file>template-parts</file>
+	<file>variants/zej-base-demo</file>
+
+	<arg name="extensions" value="php"/>
+	<arg value="sp"/>
+
+	<rule ref="WordPress-Extra"/>
+	<rule ref="PHPCompatibilityWP">
+		<properties>
+			<property name="testVersion" value="7.4-"/>
+		</properties>
+	</rule>
+</ruleset>
