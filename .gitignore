@@ -1,0 +1,30 @@
+# Dependencies and build caches.
+node_modules/
+vendor/
+.cache/
+coverage/
+
+# Local configuration and credentials.
+.env
+.env.*
+*.key
+*.pem
+*.p12
+*.pfx
+wp-config.php
+
+# WordPress runtime output.
+uploads/
+cache/
+logs/
+*.log
+
+# Editor and operating-system files.
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
+
+# Release artifacts are generated locally.
+releases/
+*.zip

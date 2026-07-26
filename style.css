@@ -1,0 +1,20 @@
+/*
+Theme Name: ZEJ Base
+Theme URI: https://zeeshanejaz.com/themes/zej-base/
+Author: Muhammad Zeeshan Ejaz
+Author URI: https://zeeshanejaz.com/
+Description: A small, presentation-only classic starter theme for custom WordPress builds.
+Requires at least: 6.6
+Tested up to: 7.0
+Requires PHP: 7.4
+Version: 1.0.0
+License: GNU General Public License v2 or later
+License URI: https://www.gnu.org/licenses/gpl-2.0.html
+Text Domain: zej-base
+Tags: blog, custom-logo, custom-menu, featured-images, threaded-comments, translation-ready, wide-blocks
+*/
+
+/*
+ * Front-end styles are kept in assets/css/main.css so developers can replace
+ * the presentation layer without changing WordPress theme metadata.
+ */
