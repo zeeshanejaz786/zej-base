@@ -76,4 +76,18 @@ if ($childHeader -notmatch 'Template:\s+zej-base') {
     throw 'Demo child theme does not declare the ZEJ Base parent.'
 }
 
+$navigationCss = Get-Content -Raw -LiteralPath (Join-Path $resolvedRoot 'assets/css/main.css')
+$navigationJs = Get-Content -Raw -LiteralPath (Join-Path $resolvedRoot 'assets/js/navigation.js')
+
+if ($navigationCss -notmatch '(?s)\.primary-navigation__toggle\s*\{[^}]*display:\s*none') {
+    throw 'The navigation toggle must be hidden by default on desktop.'
+}
+
+if (
+    $navigationCss -notmatch '(?s)@media\s*\(max-width:\s*48rem\).*?\.zej-js\s+\.primary-navigation__toggle\s*\{[^}]*display:\s*inline-flex' -or
+    $navigationJs -notmatch "matchMedia\( '\(max-width: 48rem\)' \)"
+) {
+    throw 'The small-screen navigation toggle contract is incomplete.'
+}
+
 Write-Output 'Public surface check passed.'
