@@ -1,58 +1,61 @@
 <?php
 /**
- * Site header.
+ * The theme header: opens the document and renders the site header and navigation.
  *
  * @package ZEJ_Base
  */
 
-?><!doctype html>
+?>
+<!DOCTYPE html>
 <html <?php language_attributes(); ?>>
 <head>
 	<meta charset="<?php bloginfo( 'charset' ); ?>">
-	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<link rel="icon" type="image/svg+xml" href="<?php echo esc_url( get_template_directory_uri() . '/favicon.svg' ); ?>">
+	<?php /* Add Google Search Console verification meta tag here if needed */ ?>
 	<?php wp_head(); ?>
 </head>
 <body <?php body_class(); ?>>
 <?php wp_body_open(); ?>
-<a class="skip-link screen-reader-text" href="#primary">
-	<?php esc_html_e( 'Skip to content', 'zej-base' ); ?>
-</a>
+
 <header class="site-header">
-	<div class="site-shell site-header__inner">
-		<div class="site-brand">
-			<?php if ( has_custom_logo() ) : ?>
-				<?php the_custom_logo(); ?>
-			<?php else : ?>
-				<a class="site-brand__name" href="<?php echo esc_url( home_url( '/' ) ); ?>">
-					<?php bloginfo( 'name' ); ?>
-				</a>
-			<?php endif; ?>
-		</div>
-		<?php if ( has_nav_menu( 'primary' ) ) : ?>
-			<nav class="primary-navigation" aria-label="<?php esc_attr_e( 'Primary menu', 'zej-base' ); ?>">
-				<button
-					class="primary-navigation__toggle"
-					type="button"
-					aria-controls="primary-menu"
-					aria-expanded="false"
-					hidden
-				>
-					<span aria-hidden="true">☰</span>
-					<span><?php esc_html_e( 'Menu', 'zej-base' ); ?></span>
-				</button>
-				<?php
-				wp_nav_menu(
-					array(
-						'container'      => false,
-						'depth'          => 2,
-						'menu_id'        => 'primary-menu',
-						'menu_class'     => 'primary-navigation__list',
-						'theme_location' => 'primary',
-					)
-				);
-				?>
-			</nav>
-		<?php endif; ?>
+	<div class="container">
+		<a href="<?php echo esc_url( home_url( '/' ) ); ?>" class="site-logo">
+			<?php bloginfo( 'name' ); ?>
+		</a>
+		<nav class="site-nav">
+			<?php
+			wp_nav_menu(
+				array(
+					'theme_location' => 'primary',
+					'container'      => false,
+					'fallback_cb'    => false,
+					'items_wrap'     => '<ul class="site-nav-menu">%3$s</ul>',
+					'depth'          => 1,
+				)
+			);
+			?>
+		</nav>
+		<button class="nav-toggle" id="navToggle" aria-label="Toggle menu">
+			<span></span>
+			<span></span>
+			<span></span>
+		</button>
 	</div>
 </header>
-<main id="primary" class="site-main">
+
+<div class="nav-mobile" id="navMobile">
+	<nav class="nav-mobile-links">
+		<?php
+		wp_nav_menu(
+			array(
+				'theme_location' => 'mobile',
+				'container'      => false,
+				'fallback_cb'    => false,
+				'items_wrap'     => '<ul class="nav-mobile-menu">%3$s</ul>',
+				'depth'          => 1,
+			)
+		);
+		?>
+	</nav>
+</div>

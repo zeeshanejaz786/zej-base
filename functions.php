@@ -1,6 +1,8 @@
 <?php
 /**
- * ZEJ Base theme functions.
+ * ZEJ Base theme functions and bootstrap.
+ *
+ * Loads theme includes and registers core setup and asset hooks.
  *
  * @package ZEJ_Base
  */
@@ -9,66 +11,64 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
+// Load theme includes.
+require_once get_template_directory() . '/includes/settings.php';
+require_once get_template_directory() . '/includes/asset-builder.php';
+require_once get_template_directory() . '/includes/performance.php';
+require_once get_template_directory() . '/includes/security.php';
+require_once get_template_directory() . '/includes/seo.php';
+require_once get_template_directory() . '/includes/schema.php';
+require_once get_template_directory() . '/includes/admin-menu.php';
+require_once get_template_directory() . '/includes/smtp.php';
+require_once get_template_directory() . '/includes/image-helpers.php';
+
 /**
- * Register theme supports and menus.
+ * Register core theme supports and navigation menus.
+ *
+ * @since 1.0.0
  *
  * @return void
  */
-function zej_base_setup() {
-	load_theme_textdomain( 'zej-base', get_template_directory() . '/languages' );
-
-	add_theme_support( 'automatic-feed-links' );
+function zej_theme_setup() {
 	add_theme_support( 'title-tag' );
 	add_theme_support( 'post-thumbnails' );
 	add_theme_support(
 		'html5',
 		array(
-			'caption',
-			'comment-form',
-			'comment-list',
-			'gallery',
-			'navigation-widgets',
 			'search-form',
-			'script',
-			'style',
+			'comment-form',
+			'gallery',
+			'caption',
 		)
 	);
-	add_theme_support( 'custom-logo' );
-	add_theme_support( 'responsive-embeds' );
-	add_theme_support( 'wp-block-styles' );
-	add_theme_support( 'align-wide' );
-	add_editor_style( 'assets/css/main.css' );
 
 	register_nav_menus(
 		array(
-			'primary' => esc_html__( 'Primary menu', 'zej-base' ),
-			'footer'  => esc_html__( 'Footer menu', 'zej-base' ),
+			'primary' => __( 'Primary Menu', 'zej-base' ),
+			'mobile'  => __( 'Mobile Menu', 'zej-base' ),
+			'footer'  => __( 'Footer Menu', 'zej-base' ),
 		)
 	);
 }
-add_action( 'after_setup_theme', 'zej_base_setup' );
+add_action( 'after_setup_theme', 'zej_theme_setup' );
 
 /**
- * Enqueue public assets.
+ * Enqueue the compiled theme styles and scripts.
+ *
+ * @since 1.0.0
  *
  * @return void
  */
-function zej_base_enqueue_assets() {
-	$version = wp_get_theme()->get( 'Version' );
+function zej_enqueue_assets() {
+	$css_url = zej_build_css();
+	$js      = zej_build_js();
 
-	wp_enqueue_style(
-		'zej-base',
-		get_theme_file_uri( '/assets/css/main.css' ),
-		array(),
-		$version
-	);
+	wp_enqueue_style( 'zej-styles', $css_url, array(), null );
 
-	wp_enqueue_script(
-		'zej-base-navigation',
-		get_theme_file_uri( '/assets/js/navigation.js' ),
-		array(),
-		$version,
-		true
-	);
+	if ( isset( $js['nav'] ) ) {
+		wp_enqueue_script( 'zej-nav', $js['nav']['url'], array(), null, true );
+	}
+
+	// Per-template stylesheets can be enqueued conditionally here, for example a page-specific stylesheet gated on a template check.
 }
-add_action( 'wp_enqueue_scripts', 'zej_base_enqueue_assets' );
+add_action( 'wp_enqueue_scripts', 'zej_enqueue_assets' );

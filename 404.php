@@ -1,23 +1,22 @@
 <?php
 /**
- * Not-found template.
+ * The template for displaying 404 (not found) pages.
  *
  * @package ZEJ_Base
  */
 
 get_header();
 ?>
-<div class="site-shell content-stack">
-	<section class="empty-state">
-		<h1><?php esc_html_e( 'Page not found', 'zej-base' ); ?></h1>
-		<p><?php esc_html_e( 'The page may have moved. Search the site or return home.', 'zej-base' ); ?></p>
-		<?php get_search_form(); ?>
-		<p>
-			<a href="<?php echo esc_url( home_url( '/' ) ); ?>">
-				<?php esc_html_e( 'Return home', 'zej-base' ); ?>
-			</a>
-		</p>
+
+<main class="site-main">
+	<section class="error-404">
+		<div class="container">
+			<p class="section-eyebrow">404</p>
+			<h1 class="error-heading">This page does not exist.</h1>
+			<p class="error-sub">It may have moved, or you may have followed a broken link.</p>
+			<a href="<?php echo esc_url( home_url( '/' ) ); ?>" class="btn-primary">Back to Home</a>
+		</div>
 	</section>
-</div>
-<?php
-get_footer();
+</main>
+
+<?php get_footer(); ?>

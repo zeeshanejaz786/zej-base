@@ -1,103 +1,38 @@
 # ZEJ Base
 
-ZEJ Base is a small, presentation-only classic WordPress starter theme. It is
-the public foundation used to begin custom builds, not a paid theme product.
+A classic (non-block) WordPress starter theme I built for my own client work, published here as open-source reference code.
 
-The repository has two clearly separated installable layers:
+It is the foundation every site I build starts on: a clean template hierarchy and design-token system, plus an admin panel that handles the infrastructure most sites bolt on with a stack of plugins.
 
-| You want | Install |
-|---|---|
-| A clean developer starter | `zej-base.zip` |
-| The starter with a visual demo and patterns | `zej-base.zip`, then `zej-base-demo.zip` |
+## What it does
 
-The parent stays deliberately quiet. The demo is a child theme, so removing
-the sample design never means deleting PHP or untangling client code.
+Everything is controlled from a single **ZEJ Base** admin screen, so a site's configuration lives in one place rather than hardcoded across template files:
 
-## Quick start
+- **SEO**: meta description, Open Graph, and Twitter card output, with a per-post override box. Derives canonical URLs from WordPress, not the request.
+- **Schema**: JSON-LD output for the site, with a per-page override, escaped so stored values cannot break out of the script tag.
+- **Security**: optional security headers and CSP modes, XML-RPC and pingback hardening, REST allow-listing, login-attempt limiting, and author-enumeration blocking.
+- **Email**: optional SMTP delivery with a test-email button. The password is never rendered back into the page and can be set through a `wp-config.php` constant.
+- **Performance**: a CSS/JS asset builder with optional minification, WordPress frontend cleanup toggles, lazy images, and deferred scripts.
+- **Structure**: menu locations, a custom logo, an automatic alt-text fallback, and a design-token CSS system meant to be replaced per project.
 
-### Blank starter
+## What it is not
 
-1. Download `zej-base.zip` from a release.
-2. In WordPress, go to `Appearance > Themes > Add New > Upload Theme`.
-3. Upload the zip and activate **ZEJ Base**.
-4. Set menus under `Appearance > Menus`.
-5. Replace the tokens and presentation rules in `assets/css/main.css`.
+- Not a block/full-site-editing theme. Templates and CSS stay in code.
+- Not a page builder, and not a no-code system.
+- Not a supported product. This is reference code, published as-is. There is no support channel and no upgrade guarantee.
 
-### Demo and patterns
+Forms belong in a dedicated plugin. Full-page caching belongs at the host or CDN. This theme deliberately stays out of both.
 
-1. Install the parent theme first.
-2. Upload and activate `zej-base-demo.zip`.
-3. Leave the selected front page empty to see the bundled demo.
-4. Add page content to replace the demo, or use the **ZEJ Base Demo** patterns
-   from the block inserter.
-5. Activate the parent theme again to remove the demo layer completely.
+## Using it
 
-## What is included
+Copy the theme into `wp-content/themes/`, activate it, and configure a site from **ZEJ Base** in the admin. It is written to be forked per project: set your design tokens in `assets/css/base/tokens.css` first, then build templates on top.
 
-- Standard classic-theme template hierarchy
-- WordPress title, feed, thumbnail, logo, HTML5, and wide-alignment supports
-- Accessible skip link and small-screen navigation
-- Native comments, search, archives, pages, posts, and 404 handling
-- A neutral `theme.json` token layer
-- Visible focus states and reduced-motion support
-- Context-safe output escaping
-- Translation-ready strings
-- A separate child theme with neutral landing-page patterns
+## Security
 
-## What is not included
-
-ZEJ Base does not bundle SEO settings, schema editors, SMTP credentials,
-security headers, code injection, login controls, analytics, forms, or
-request-time asset caching. Those are operational plugin concerns, not theme
-presentation.
-
-This boundary is intentional. Switching a theme should never disable email,
-security, metadata, or site operations.
-
-## Developer workflow
-
-```text
-zej-base/
-  assets/
-    css/main.css
-    js/navigation.js
-  template-parts/
-  variants/
-    zej-base-demo/
-      assets/css/demo.css
-      patterns/
-  tools/
-  functions.php
-  theme.json
-  style.css
-```
-
-Run the local checks:
-
-```powershell
-composer install
-composer check
-powershell -ExecutionPolicy Bypass -File tools/check-public-surface.ps1
-powershell -ExecutionPolicy Bypass -File tools/build-release.ps1
-```
-
-The release script uses explicit allowlists and produces two independently
-installable zip files under `releases/`.
-
-## Support and compatibility
-
-The repository is shared as reusable source and proof of how the foundation is
-built. It has no paid tier, license key, uptime promise, or guaranteed support
-response.
-
-- WordPress 6.6 or newer
-- PHP 7.4 or newer
-- Tested through WordPress 7.0
-
-Bug reports and focused pull requests are welcome. See `CONTRIBUTING.md` and
-`SECURITY.md` before opening an issue.
+The code was put through an adversarial audit before release; the findings were fixed and are disclosed in [CHANGELOG.md](CHANGELOG.md). If you find a vulnerability, please report it privately through the contact route on <https://zeeshanejaz.com/contact/> rather than opening a public issue.
 
 ## License
 
-ZEJ Base and the ZEJ Base Demo child theme are licensed under GPL v2 or later.
-See `LICENSE`.
+GNU General Public License v2 or later. See [LICENSE](LICENSE).
+
+Built by [Muhammad Zeeshan Ejaz](https://zeeshanejaz.com).

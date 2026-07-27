@@ -1,0 +1,76 @@
+/*
+ * ZEJ Base — Design Tokens
+ * Replace these values with your project's design system.
+ * Everything in the theme references these variables.
+ * Never hardcode colors, fonts, or spacing anywhere else.
+ */
+
+:root {
+    /* ── Colors — Light Mode ─────────────────────────────── */
+    --color-bg:          #F8F7F4;   /* Page background */
+    --color-bg-alt:      #F0EDE8;   /* Subtle section background */
+    --color-text:        #1A1A1A;   /* Primary text */
+    --color-text-muted:  #6B6860;   /* Secondary text */
+    --color-border:      #E5E2DC;   /* Dividers and borders */
+    --color-accent:      #8B6820;   /* Primary accent — check contrast ratio */
+    --color-accent-dark: #6E5318;   /* Accent hover state */
+    --color-white:       #FFFFFF;
+
+    /* ── Typography ──────────────────────────────────────── */
+    --font-heading: 'Your Heading Font', serif;
+    --font-body:    'Your Body Font', system-ui, sans-serif;
+
+    /* ── Type Scale ──────────────────────────────────────── */
+    --text-xs:    0.75rem;
+    --text-sm:    0.875rem;
+    --text-base:  1rem;
+    --text-md:    1.125rem;
+    --text-lg:    1.5rem;
+    --text-xl:    2rem;
+    --text-2xl:   3rem;
+    --text-3xl:   4.5rem;
+    --text-4xl:   6rem;
+
+    /* ── Spacing ─────────────────────────────────────────── */
+    --space-1:   0.25rem;
+    --space-2:   0.5rem;
+    --space-3:   0.75rem;
+    --space-4:   1rem;
+    --space-6:   1.5rem;
+    --space-8:   2rem;
+    --space-10:  2.5rem;
+    --space-12:  3rem;
+    --space-16:  4rem;
+    --space-24:  6rem;
+    --space-32:  8rem;
+
+    /* ── Layout ──────────────────────────────────────────── */
+    --container-sm:   640px;
+    --container-md:   768px;
+    --container-lg:   1024px;
+    --container-xl:   1280px;
+    --container-2xl:  1536px;
+
+    /* ── Transitions ─────────────────────────────────────── */
+    --transition-fast:  150ms ease-out;
+    --transition-base:  250ms ease-out;
+    --transition-slow:  400ms ease-out;
+
+    /* ── Border Radius ───────────────────────────────────── */
+    --radius-sm:  4px;
+    --radius-md:  8px;
+    --radius-lg:  16px;
+}
+
+/* ── Dark Mode ───────────────────────────────────────────── */
+@media (prefers-color-scheme: dark) {
+    :root {
+        --color-bg:         #111111;
+        --color-bg-alt:     #1A1A1A;
+        --color-text:       #F0EDE8;
+        --color-text-muted: #9B9690;
+        --color-border:     #2A2A2A;
+        --color-accent:     #C9A96E;   /* Lighter gold passes contrast on dark bg */
+        --color-accent-dark:#E8C87A;
+    }
+}

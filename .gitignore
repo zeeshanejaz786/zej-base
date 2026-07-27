@@ -1,30 +1,49 @@
-# Dependencies and build caches.
-node_modules/
-vendor/
-.cache/
-coverage/
-
-# Local configuration and credentials.
+# --- secrets ---
+wp-config.php
+config.php
+config.local.php
 .env
 .env.*
+*.env
+*credential*
+*secret*
+credentials.json
+# --- ssl / key material ---
 *.key
 *.pem
+*.csr
 *.p12
 *.pfx
-wp-config.php
-
-# WordPress runtime output.
+*private-key*
+*private_key*
+*.ppk
+# --- database dumps with data ---
+*.sql
+*.sql.gz
+*.sqlite
+*.sqlite3
+# --- dependencies ---
+node_modules/
+vendor/
+bower_components/
+# --- wordpress core + media ---
+wp-admin/
+wp-includes/
+wp-content/uploads/
+wp-content/cache/
+wp-content/upgrade/
+# --- generic media/upload dirs ---
 uploads/
+upload/
+# --- data / cache / logs ---
+data/
 cache/
 logs/
 *.log
-
-# Editor and operating-system files.
+tmp/
+temp/
+# --- os / editor junk ---
 .DS_Store
 Thumbs.db
 desktop.ini
 *.swp
-
-# Release artifacts are generated locally.
-releases/
-*.zip

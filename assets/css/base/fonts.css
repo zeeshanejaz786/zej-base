@@ -1,0 +1,17 @@
+/*
+ * ZEJ Base — Self-Hosted Fonts
+ *
+ * Replace with your project fonts.
+ * Download woff2 files from: https://gwfh.mranftl.com
+ * Place font files in: assets/fonts/
+ *
+ * Example:
+ *
+ * @font-face {
+ *     font-family: 'Your Font';
+ *     src: url('../../fonts/your-font-300.woff2') format('woff2');
+ *     font-weight: 300;
+ *     font-style: normal;
+ *     font-display: swap;
+ * }
+ */
